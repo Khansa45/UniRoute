@@ -5,25 +5,23 @@ import LoginScreen from './src/screens/LoginScreen';
 import RegisterScreen from './src/screens/RegisterScreen';
 import StudentHomeScreen from './src/screens/StudentHomeScreen';
 import RouteDetailsScreen from './src/screens/RouteDetailsScreen';
+import AnnouncementsScreen from './src/screens/AnnouncementsScreen'; 
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState('Login');
   const [selectedRoute, setSelectedRoute] = useState(null);
 
   const navigate = (screenName, params = null) => {
-    console.log("Navigating to:", screenName, "with data:", params); // DEBUG LOG
-    if (params) {
-      setSelectedRoute(params);
-    }
+    if (params) setSelectedRoute(params);
     setCurrentScreen(screenName);
   };
 
-  // If somehow the route details is empty, don't show a blank screen
+  // Error boundary for Route Details
   if (currentScreen === 'RouteDetails' && !selectedRoute) {
     return (
       <View style={styles.errorContainer}>
-        <Text style={styles.errorText}>Error: No route data was passed!</Text>
-        <Text onPress={() => navigate('StudentHome')} style={styles.link}>Go back to Home</Text>
+        <Text style={styles.errorText}>Error: No route data!</Text>
+        <Text onPress={() => navigate('StudentHome')} style={styles.link}>Go back</Text>
       </View>
     );
   }
@@ -34,12 +32,13 @@ export default function App() {
       {currentScreen === 'Register' && <RegisterScreen navigate={navigate} />}
       {currentScreen === 'StudentHome' && <StudentHomeScreen navigate={navigate} />}
       {currentScreen === 'RouteDetails' && <RouteDetailsScreen navigate={navigate} routeData={selectedRoute} />}
+      {currentScreen === 'Announcements' && <AnnouncementsScreen navigate={navigate} />}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  errorContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 },
-  errorText: { fontSize: 18, color: 'red', marginBottom: 20, textAlign: 'center' },
-  link: { color: 'blue', fontSize: 16, textDecorationLine: 'underline' }
+  errorContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  errorText: { fontSize: 18, color: 'red' },
+  link: { color: 'blue', marginTop: 10 }
 });

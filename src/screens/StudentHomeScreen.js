@@ -53,9 +53,15 @@ export default function StudentHomeScreen({ navigate }) {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Available Routes</Text>
-        <TouchableOpacity style={styles.logoutButton} onPress={() => navigate('Login')}>
-          <Text style={styles.logoutText}>Logout</Text>
-        </TouchableOpacity>
+               <View style={{ flexDirection: 'row', gap: 10 }}>
+          <TouchableOpacity style={styles.logoutButton} onPress={() => navigate('Announcements')}>
+            <Text style={styles.logoutText}>📢 Announcements</Text>
+          </TouchableOpacity>
+          
+          <TouchableOpacity style={styles.logoutButton} onPress={() => navigate('Login')}>
+            <Text style={styles.logoutText}>Logout</Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
       <FlatList
