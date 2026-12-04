@@ -8,19 +8,15 @@ import {
   KeyboardAvoidingView, 
   Platform
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 
-// Your Custom Color Palette
 const COLORS = {
   silver: '#C0C5C5',
-  rosewood: '#3a6872',
-  reddishBrown: '#345f68',
-  darkSlateGrey: '#3a6872',
+  primary: '#3a6872', 
   white: '#FFFFFF',
-  lightSilver: '#E8EAEA' // A slightly lighter silver for backgrounds
+  lightSilver: '#E8EAEA'
 };
 
-export default function LoginScreen({ navigation }) {
+export default function LoginScreen({ navigate }) {
   return (
     <KeyboardAvoidingView 
       style={styles.container} 
@@ -31,7 +27,7 @@ export default function LoginScreen({ navigation }) {
         {/* Logo and Header */}
         <View style={styles.header}>
           <View style={styles.logoContainer}>
-            <Ionicons name="bus" size={50} color={COLORS.white} />
+            <Text style={{ fontSize: 40 }}>🚌</Text>
           </View>
           <Text style={styles.title}>UniRoute</Text>
           <Text style={styles.subtitle}>Campus Bus Information App</Text>
@@ -42,7 +38,7 @@ export default function LoginScreen({ navigation }) {
           
           {/* Email Input */}
           <View style={styles.inputContainer}>
-            <Ionicons name="mail-outline" size={20} color={COLORS.darkSlateGrey} style={styles.inputIcon} />
+            <Text style={styles.inputIcon}>✉️</Text>
             <TextInput 
               style={styles.input} 
               placeholder="University Email" 
@@ -54,7 +50,7 @@ export default function LoginScreen({ navigation }) {
 
           {/* Password Input */}
           <View style={styles.inputContainer}>
-            <Ionicons name="lock-closed-outline" size={20} color={COLORS.darkSlateGrey} style={styles.inputIcon} />
+            <Text style={styles.inputIcon}>🔒</Text>
             <TextInput 
               style={styles.input} 
               placeholder="Password" 
@@ -66,13 +62,16 @@ export default function LoginScreen({ navigation }) {
           {/* Login Button */}
           <TouchableOpacity 
             style={styles.button} 
-            onPress={() => alert('Login button clicked!')}
+            onPress={() => navigate('StudentHome')}
           >
             <Text style={styles.buttonText}>Login</Text>
           </TouchableOpacity>
 
           {/* Register Link */}
-          <TouchableOpacity style={styles.registerLink} onPress={() => alert('Go to Register')}>
+          <TouchableOpacity 
+            style={styles.registerLink} 
+            onPress={() => navigate('Register')}
+          >
             <Text style={styles.registerText}>New student? <Text style={styles.registerTextBold}>Register here</Text></Text>
           </TouchableOpacity>
 
@@ -85,7 +84,7 @@ export default function LoginScreen({ navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.silver, // Silver background
+    backgroundColor: COLORS.silver,
   },
   innerContainer: {
     flex: 1,
@@ -99,8 +98,8 @@ const styles = StyleSheet.create({
   logoContainer: {
     width: 90,
     height: 90,
-    backgroundColor: COLORS.darkSlateGrey, // Dark Slate Grey logo background
-    borderRadius: 25, // Squircle look
+    backgroundColor: COLORS.primary,
+    borderRadius: 25,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 16,
@@ -113,13 +112,13 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: '800',
-    color: COLORS.darkSlateGrey,
+    color: COLORS.primary,
     marginBottom: 8,
     letterSpacing: 0.5,
   },
   subtitle: {
     fontSize: 15,
-    color: COLORS.reddishBrown, // Using your brown for a nice sub-heading
+    color: COLORS.primary,
     fontWeight: '600',
   },
   formContainer: {
@@ -143,16 +142,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   inputIcon: {
+    fontSize: 18,
     marginRight: 10,
   },
   input: {
     flex: 1,
     paddingVertical: 14,
     fontSize: 16,
-    color: COLORS.darkSlateGrey,
+    color: COLORS.primary,
   },
   button: {
-    backgroundColor: COLORS.darkSlateGrey, // Dark Slate Grey button
+    backgroundColor: COLORS.primary,
     paddingVertical: 16,
     borderRadius: 12,
     alignItems: 'center',
@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   registerTextBold: {
-    color: COLORS.rosewood, // Rosewood accent for the link
+    color: COLORS.primary,
     fontWeight: 'bold',
   }
 });
